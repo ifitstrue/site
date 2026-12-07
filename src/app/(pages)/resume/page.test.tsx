@@ -16,15 +16,17 @@ describe("résumé page", () => {
   });
 
   it("preserves the supplied résumé content", async () => {
-    render(await Resume());
+    const { container } = render(await Resume());
 
-    expect(screen.getByText("Technical Lead | Full-Stack Engineer")).toBeTruthy();
-    expect(screen.getByText(/Philadelphia, PA/)).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Head of Engineering | Prometheus" })).toBeTruthy();
-    expect(screen.getByText("Feb 2025 – Present")).toBeTruthy();
+    expect(container.textContent).toContain("Senior Software Engineer | Frontend & Full Stack");
+    expect(container.textContent).toContain("Philadelphia, PA");
+    expect(screen.getByRole("heading", { name: "Head of Engineering | Join Prometheus Partners" })).toBeTruthy();
+    expect(container.textContent).toContain("Feb 2025 – Present");
     expect(screen.getByText(/Mentored 70\+ bootcamp graduates/)).toBeTruthy();
-    expect(screen.getByText(/Mentored co-ops as the team grew from 4 to 15\+ engineers/)).toBeTruthy();
-    expect(screen.getByText(/JavaScript, TypeScript, React, Next.js/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Projects" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Sleeping Stone Candle Company" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Edge Case Recipes" })).toBeTruthy();
+    expect(container.textContent).toMatch(/TypeScript, JavaScript, React\.js, Next\.js/);
     expect(screen.getByRole("heading", { name: "BS in Computer Engineering | Drexel University" })).toBeTruthy();
   });
 

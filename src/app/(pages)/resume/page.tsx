@@ -9,11 +9,11 @@ import { RetroPageShell } from "@/components/retro/RetroPageShell";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: "Andrew Hachten's experience as a technical lead and full-stack engineer.",
+  description: "Andrew Hachten's experience as a senior software engineer.",
   alternates: { canonical: "/resume" },
   openGraph: {
     title: "Andrew Hachten's Resume",
-    description: "Andrew Hachten's experience as a technical lead and full-stack engineer.",
+    description: "Andrew Hachten's experience as a senior software engineer.",
     url: "/resume",
     type: "website",
     siteName: "Andrew Hachten",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Andrew Hachten's Resume",
-    description: "Andrew Hachten's experience as a technical lead and full-stack engineer.",
+    description: "Andrew Hachten's experience as a senior software engineer.",
   },
 };
 

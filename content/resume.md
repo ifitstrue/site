@@ -1,64 +1,69 @@
 # Andrew Hachten
 
-Technical Lead | Full-Stack Engineer
+Senior Software Engineer | Frontend & Full Stack
 
 Philadelphia, PA | [Personal Site](https://www.andrewhachten.com/) | [GitHub](https://github.com/ifitstrue) | [LinkedIn](https://www.linkedin.com/in/andrewhachten/)
 
 ## Experience
 
-### Head of Engineering | Prometheus
+### Head of Engineering | Join Prometheus Partners
 
 Feb 2025 – Present
 
-- Sole engineer for a Next.js/TypeScript frontend and Fastify/Node.js backend using Prisma and MySQL; manage architecture and deployments with GitHub Actions, Vercel, and DigitalOcean
-- Use Gemini daily for TDD, implementation, debugging, refactors, and testing; applied those workflows while overhauling the platform UI/UX and building an NLP-powered chatbot
-- Own the engineering roadmap, turning organizational priorities into scoped projects and technical decisions
-- Mentored 70+ bootcamp graduates across 3 capstone programs; scoped work, ran weekly standups, reviewed code, and coached teams through production delivery
+- Build and maintain a marketplace that connects nonprofits with tech volunteers. Own the React/Next.js frontend, TypeScript/Fastify backend, and deployments as the sole engineer.
+- Refreshed the marketplace’s visual design and streamlined day-to-day admin workflows across multiple pages.
+- Own the engineering roadmap and work directly with nonprofits to understand their needs and decide what to build.
+- Mentored 70+ bootcamp graduates across three capstone programs. Defined and assigned the work, led weekly standups, and reviewed code through delivery.
+- Set up a background code reviewer that verifies suspected issues and prepares patches in Docker for review.
 
 ### Full-Stack Engineer | Self-Employed
 
 Mar 2021 – Jan 2025
 
-- Sole engineer across 13 projects for 3 digital-artist clients, turning concepts and Figma mockups into React/Next.js applications styled with Tailwind; scoped the work, chose the tools, and managed delivery
-- Built Solidity smart contracts and Node.js/Express tooling for metadata updates and analytics; supported $3M+ in transaction volume across client projects
+- Scoped and delivered 13 projects for three digital artists as the sole engineer, building React frontends with Tailwind and supporting tools with Node and Express. The projects processed $3M+ in total transaction volume.
+- Built Tokenmon’s minting and evolution flows in React and Solidity. Collectors could mint a random creature and combine three matching creatures into a rarer one.
 
 ### Full-Stack Engineer | EdSights
 
 Jun 2020 – Mar 2021
 
-- First internal engineering hire, leading product and engineering in-house from an external contractor; partnered with founders, sales, and contractor leads to transition code, workflows, and technical ownership
-- Stabilized a Vue/Django platform through targeted refactoring, better error handling, logging, and testability; chose incremental modernization over a full rewrite to reduce delivery risk
+- First internal engineering hire. Worked with founders, sales, and contractor leads to bring development in-house.
+- Modernized the Vue/Django application in stages while keeping it in use. Improved error handling and logging, and made the code easier to test.
 
 ### Full-Stack Engineer | Medumo
 
 Mar 2019 – Jan 2020
 
-- Optimized C# services and LINQ queries against Microsoft SQL Server, reducing unnecessary data fetching and load ahead of a hospital partnership expected to increase usage 5×
+- Optimized C# services and LINQ queries against SQL Server to reduce unnecessary data fetching ahead of a hospital partnership expected to increase usage fivefold.
 
 ### Full-Stack Engineer | Spectra Media Group
 
 Jun 2017 – Feb 2019
 
-- Led modernization of legacy tooling, replacing Microsoft Access and VB.NET apps with Ember/Feathers and MongoDB applications
-- Built centralized monitoring and remote service tooling, reducing reliance on VPN and Remote Desktop
+- Replaced Microsoft Access and VB.NET tools with Ember, Feathers, and MongoDB web apps.
+- Built centralized monitoring and remote service tools that reduced reliance on VPN and Remote Desktop.
 
 ### Software Engineer | eMoney Advisor
 
 Sep 2014 – May 2017
 
-- Promoted from co-op to full-time engineer on a C# team retrieving financial data using customer credentials and PII
-- Mentored co-ops as the team grew from 4 to 15+ engineers through pairing, code reviews, and technical guidance
+- Promoted from co-op to full-time engineer on a C# team that built tools to retrieve customers’ financial data. Mentored co-ops through pairing and code review.
+
+## Projects
+
+- **[Sleeping Stone Candle Company](https://www.sleepingstonecandles.com/)** · Founded a candle company I run with my family. Designed and built the storefront in Next.js with a product catalog, Stripe checkout integration, and Neon database.
+- **[Edge Case Recipes](https://edgecase.recipes/)** · Designed and built a site for my own baking and drink recipes. It puts prep instructions first and remembers unit preferences for each recipe.
 
 ## Skills
 
-**Technical:** JavaScript, TypeScript, React, Next.js, Vue, Node.js, Fastify, Express, Django, C#, VB.NET, Prisma, MySQL, MongoDB, Tailwind
+**Frontend** · TypeScript, JavaScript, React.js, Next.js, Vue.js, Ember.js, HTML, CSS, Tailwind CSS
 
-**Infrastructure:** Firebase, Vercel, DigitalOcean, CI/CD
+**Backend & data** · Node.js, Fastify, Express.js, Django, C#, SQL, Prisma, MySQL, Microsoft SQL Server, MongoDB
 
-**Leadership:** Technical leadership, mentoring, code review, architecture, stakeholder collaboration, agile, scrum, kanban
+**Delivery** · GitHub Actions, Docker, Vercel, DigitalOcean, CI/CD, AI-assisted development (Gemini, Codex)
 
 ## Education
 
 ### BS in Computer Engineering | Drexel University
 
-Sep 2011 – Jun 2016
+2011–2016
