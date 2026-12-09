@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   IBM_Plex_Serif,
   Instrument_Sans,
+  Lilita_One,
 } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +17,13 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-ec-sans",
   subsets: ["latin"],
   weight: "600",
+  style: "normal",
+});
+
+const lilitaOne = Lilita_One({
+  variable: "--font-ift-wordmark",
+  subsets: ["latin"],
+  weight: "400",
   style: "normal",
 });
 
@@ -49,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSerif.variable} ${instrumentSans.variable}`}
+      className={`${ibmPlexSerif.variable} ${instrumentSans.variable} ${lilitaOne.variable}`}
     >
       <body className="site-body">
         <a

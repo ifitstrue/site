@@ -350,14 +350,18 @@ button,
 }
 
 .ift-wordmark {
-  display: inline-block;
+  display: block;
   padding: 5px 8px 10px 0;
   color: #a52535;
-  font: 700 italic 52px/0.77 Georgia, serif;
-  letter-spacing: -2.5px;
+  font-family: var(--font-ift-wordmark), sans-serif;
+  font-size: 57px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -1.4px;
+  line-height: 0.83;
   text-align: left;
   text-decoration: none;
-  text-shadow: 2px 2px 0 #e9ba3c;
+  text-shadow: 2px 2px #e9ba3c;
 }
 
 .retro-destination-preview--recipes {
@@ -440,7 +444,7 @@ button,
 
 @media (max-width: 500px) {
   .ift-wordmark {
-    font-size: 38px;
+    font-size: 44px;
   }
 }
 
