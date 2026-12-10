@@ -20,7 +20,7 @@ export const DestinationCard = forwardRef<HTMLDivElement, DestinationCardProps>(
           {destination.preview === "projects" && (
             <a
               className="ift-wordmark"
-              href="https://ifitstrue.dev/"
+              href={destination.href}
               aria-label="If It's True"
             >
               if<br />it’s<br />true.
@@ -29,7 +29,7 @@ export const DestinationCard = forwardRef<HTMLDivElement, DestinationCardProps>(
           {destination.preview === "recipes" && (
             <a
               className="ec-wordmark"
-              href="https://edgecase.recipes/"
+              href={destination.href}
               aria-label="Edge Case Recipes"
             >
               <span className="ec-wordmark__words" aria-hidden="true">

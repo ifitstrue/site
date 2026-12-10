@@ -33,12 +33,12 @@ describe("overlapRatio", () => {
 });
 
 describe("allIdentityTargetsMatched", () => {
-  it("requires every destination to meet the threshold", () => {
-    expect(allIdentityTargetsMatched({ projects: 0.6, recipes: 0.75, candles: 1 })).toBe(true);
-    expect(allIdentityTargetsMatched({ projects: 0.59, recipes: 0.75, candles: 1 })).toBe(false);
+  it("requires every supplied overlap to meet the threshold", () => {
+    expect(allIdentityTargetsMatched([0.6, 0.75, 1])).toBe(true);
+    expect(allIdentityTargetsMatched([0.59, 0.75, 1])).toBe(false);
   });
 
-  it("rejects a missing destination", () => {
-    expect(allIdentityTargetsMatched({ projects: 1, recipes: 1 })).toBe(false);
+  it("rejects an empty set of targets", () => {
+    expect(allIdentityTargetsMatched([])).toBe(false);
   });
 });

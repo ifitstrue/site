@@ -1,5 +1,3 @@
-import type { DestinationKey } from "@/components/home/homeContent";
-
 export type Rect = {
   left: number;
   top: number;
@@ -8,8 +6,6 @@ export type Rect = {
   width: number;
   height: number;
 };
-
-const DESTINATION_KEYS: DestinationKey[] = ["projects", "recipes", "candles"];
 
 export function overlapRatio(elementRect: Rect, targetRect: Rect): number {
   const overlapWidth = Math.max(
@@ -25,8 +21,8 @@ export function overlapRatio(elementRect: Rect, targetRect: Rect): number {
 }
 
 export function allIdentityTargetsMatched(
-  overlaps: Partial<Record<DestinationKey, number>>,
+  overlaps: readonly number[],
   threshold = 0.6,
 ): boolean {
-  return DESTINATION_KEYS.every((key) => (overlaps[key] ?? -1) >= threshold);
+  return overlaps.length > 0 && overlaps.every((overlap) => overlap >= threshold);
 }

@@ -34,15 +34,15 @@ export function HomeExperience() {
   }, []);
 
   const identityTargetsMatch = useCallback(() => {
-    const overlaps: Partial<Record<DestinationKey, number>> = {};
+    const overlaps: number[] = [];
     for (const destination of HOME_DESTINATIONS) {
       const word = tokenRefs.current[destination.key];
       const target = destinationRefs.current[destination.key];
       if (!word || !target) return false;
-      overlaps[destination.key] = overlapRatio(
+      overlaps.push(overlapRatio(
         word.getBoundingClientRect(),
         target.getBoundingClientRect(),
-      );
+      ));
     }
     return allIdentityTargetsMatched(overlaps);
   }, []);

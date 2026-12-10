@@ -1,7 +1,6 @@
-export type DestinationKey = "projects" | "recipes" | "candles";
-
-export type HomeDestination = {
-  key: DestinationKey;
+type DestinationDefinition = {
+  key: string;
+  identityWord: string;
   title: string;
   description: string;
   transformedDescription: string;
@@ -19,9 +18,10 @@ export const TRANSFORMED_COPY = {
   body: "You're a software engineer, baker, and candlemaker living in Philadelphia. I can find links to your projects, recipes, and candles here! I can also move all of these words around, if I want.",
 } as const;
 
-export const HOME_DESTINATIONS: HomeDestination[] = [
+export const HOME_DESTINATIONS = [
   {
     key: "projects",
+    identityWord: "engineer",
     title: "If It’s True",
     description: "My games, tools, and other projects.",
     transformedDescription: "Your games, tools, and other projects.",
@@ -30,6 +30,7 @@ export const HOME_DESTINATIONS: HomeDestination[] = [
   },
   {
     key: "recipes",
+    identityWord: "baker",
     title: "Edge Case Recipes",
     description: "My baking and cocktail recipes.",
     transformedDescription: "Your baking and cocktail recipes.",
@@ -38,6 +39,7 @@ export const HOME_DESTINATIONS: HomeDestination[] = [
   },
   {
     key: "candles",
+    identityWord: "candlemaker",
     title: "Sleeping Stone",
     description: "Candle company I started, with candles inspired by poetry and nature.",
     transformedDescription:
@@ -45,4 +47,11 @@ export const HOME_DESTINATIONS: HomeDestination[] = [
     href: "https://www.sleepingstonecandles.com/",
     preview: "candles",
   },
-];
+] as const satisfies readonly DestinationDefinition[];
+
+export type HomeDestination = (typeof HOME_DESTINATIONS)[number];
+export type DestinationKey = HomeDestination["key"];
+
+export function destinationKeyForIdentityWord(word: string): DestinationKey | undefined {
+  return HOME_DESTINATIONS.find(({ identityWord }) => identityWord === word)?.key;
+}

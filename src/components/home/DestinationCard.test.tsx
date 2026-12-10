@@ -5,6 +5,7 @@ import {
   HOME_DESTINATIONS,
   INITIAL_COPY,
   TRANSFORMED_COPY,
+  destinationKeyForIdentityWord,
 } from "./homeContent";
 
 describe("homepage destination content", () => {
@@ -47,6 +48,18 @@ describe("homepage destination content", () => {
       },
     ]);
   });
+
+  it("keeps each Easter Egg word with its destination", () => {
+    expect(HOME_DESTINATIONS.map(({ key, identityWord }) => ({ key, identityWord }))).toEqual([
+      { key: "projects", identityWord: "engineer" },
+      { key: "recipes", identityWord: "baker" },
+      { key: "candles", identityWord: "candlemaker" },
+    ]);
+    expect(destinationKeyForIdentityWord("engineer")).toBe("projects");
+    expect(destinationKeyForIdentityWord("baker")).toBe("recipes");
+    expect(destinationKeyForIdentityWord("candlemaker")).toBe("candles");
+    expect(destinationKeyForIdentityWord("projects")).toBeUndefined();
+  });
 });
 
 describe("DestinationCard", () => {
@@ -86,7 +99,7 @@ describe("DestinationCard", () => {
     render(<DestinationCard destination={HOME_DESTINATIONS[0]} transformed={false} />);
 
     const wordmark = screen.getByRole("link", { name: "If It's True" });
-    expect(wordmark.getAttribute("href")).toBe("https://ifitstrue.dev/");
+    expect(wordmark.getAttribute("href")).toBe(HOME_DESTINATIONS[0].href);
     expect(wordmark.classList.contains("ift-wordmark")).toBe(true);
     expect(wordmark.innerHTML).toBe("if<br>it’s<br>true.");
   });
@@ -95,7 +108,7 @@ describe("DestinationCard", () => {
     render(<DestinationCard destination={HOME_DESTINATIONS[1]} transformed={false} />);
 
     const wordmark = screen.getByRole("link", { name: "Edge Case Recipes" });
-    expect(wordmark.getAttribute("href")).toBe("https://edgecase.recipes/");
+    expect(wordmark.getAttribute("href")).toBe(HOME_DESTINATIONS[1].href);
     expect(wordmark.classList.contains("ec-wordmark")).toBe(true);
     expect(wordmark.querySelector(".ec-wordmark__words")?.textContent).toBe("edgecase");
     expect(wordmark.querySelector(".ec-wordmark__descriptor")?.textContent?.trim()).toBe("recipes");

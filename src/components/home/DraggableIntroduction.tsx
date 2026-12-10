@@ -9,7 +9,11 @@ import {
 } from "@/lib/draggableText";
 import { useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { DestinationKey } from "./homeContent";
-import { INITIAL_COPY, TRANSFORMED_COPY } from "./homeContent";
+import {
+  INITIAL_COPY,
+  TRANSFORMED_COPY,
+  destinationKeyForIdentityWord,
+} from "./homeContent";
 
 export type DraggablePositions = Record<string, Position>;
 export type TargetTokenRefs = {
@@ -32,12 +36,6 @@ const MOVEMENT_KEYS = new Set<MovementKey>([
   "ArrowDown",
   "Home",
 ]);
-const IDENTITY_WORD_TARGETS: Readonly<Record<string, DestinationKey>> = {
-  engineer: "projects",
-  baker: "recipes",
-  candlemaker: "candles",
-};
-
 function tokenPosition(positions: DraggablePositions, token: DraggableToken) {
   return positions[token.id] ?? ZERO_POSITION;
 }
@@ -95,7 +93,9 @@ export function DraggableIntroduction({
   const renderToken = (token: DraggableToken, index: number, tokens: DraggableToken[]) => {
     const position = tokenPosition(positions, token);
     const identityWord = token.text.toLowerCase();
-    const targetKey = token.kind === "word" ? IDENTITY_WORD_TARGETS[identityWord] : undefined;
+    const targetKey = token.kind === "word"
+      ? destinationKeyForIdentityWord(identityWord)
+      : undefined;
     const isTarget = targetKey !== undefined;
     const nextIsPunctuation = tokens[index + 1]?.kind === "punctuation";
 
