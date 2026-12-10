@@ -15,7 +15,7 @@ describe("If It's True wordmark styles", () => {
   });
 
   it("uses the approved responsive typography", () => {
-    const css = readSource("src/app/globals.css");
+    const css = readSource("src/app/home.css");
 
     expect(css).toMatch(/\.ift-wordmark\s*{[^}]*font-family:\s*var\(--font-ift-wordmark\),\s*sans-serif;/);
     expect(css).toMatch(/\.ift-wordmark\s*{[^}]*font-size:\s*57px;/);

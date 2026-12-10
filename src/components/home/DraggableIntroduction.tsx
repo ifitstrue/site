@@ -106,7 +106,6 @@ export function DraggableIntroduction({
         aria-hidden="true"
         data-testid={isTarget ? `identity-word-${identityWord}` : `token-${token.id}`}
         data-token-id={token.id}
-        data-token-kind={token.kind}
         data-identity-word={targetKey}
         data-dragging={draggingId === token.id}
         className={`retro-draggable-token retro-draggable-token--${token.kind}${

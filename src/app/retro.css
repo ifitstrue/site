@@ -1,0 +1,67 @@
+/* Personal-site retro shell. */
+.retro-page-shell {
+  --retro-face: #c3c3c3;
+  --retro-frame: #a8a8a8;
+  --retro-bevel-edge: #777;
+  --retro-bevel-light: #fff;
+  --retro-inset-shadow: #555;
+  --retro-control-shadow: #343434;
+  --retro-cream: #f5f1e7;
+  --retro-ink: #202020;
+  --retro-copy: #181818;
+  --retro-muted-copy: #4a4a4a;
+  --retro-red: #a32639;
+  --retro-yellow: #f1cd27;
+  --retro-font-ui: Arial, Helvetica, sans-serif;
+  --retro-font-copy: Georgia, "Times New Roman", serif;
+  --retro-font-mono: "Courier New", monospace;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--retro-face);
+  color: var(--retro-ink);
+  font-family: var(--retro-font-ui);
+}
+
+.retro-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: 2px solid;
+  border-color: var(--retro-bevel-light) var(--retro-control-shadow) var(--retro-control-shadow) var(--retro-bevel-light);
+  background: var(--retro-face);
+  box-shadow: 1px 1px var(--retro-control-shadow);
+  color: var(--retro-copy);
+  font: bold 0.875rem/1.3 var(--retro-font-mono);
+  text-decoration: none;
+}
+
+.retro-button:hover {
+  background: #d4d4d4;
+}
+
+.retro-button:active {
+  border-color: var(--retro-control-shadow) var(--retro-bevel-light) var(--retro-bevel-light) var(--retro-control-shadow);
+  box-shadow: none;
+}
+
+.retro-page-shell :focus-visible {
+  outline: 3px solid var(--retro-red) !important;
+  outline-offset: 4px !important;
+}
+
+.retro-inset-frame {
+  padding: 0.5rem;
+  border: 2px solid;
+  border-color: var(--retro-bevel-edge) var(--retro-bevel-light) var(--retro-bevel-light) var(--retro-bevel-edge);
+  background: var(--retro-frame);
+  box-shadow: inset 1px 1px var(--retro-inset-shadow);
+}
+
+.retro-document {
+  border: 2px solid;
+  border-color: var(--retro-bevel-edge) var(--retro-bevel-light) var(--retro-bevel-light) var(--retro-bevel-edge);
+  background: var(--retro-cream);
+  box-shadow: inset 1px 1px var(--retro-inset-shadow);
+}

@@ -9,7 +9,7 @@ function DialogHarness() {
     <>
       <a href="#main-content" data-dialog-background>Skip to main content</a>
       <header data-dialog-background>Header</header>
-      <main data-retro-page-content data-dialog-background>
+      <main data-dialog-background>
         <button type="button" onClick={() => setOpen(true)}>
           Trigger
         </button>
@@ -29,7 +29,7 @@ describe("IdentityDialog", () => {
     expect(document.querySelector(".retro-identity-titlebar")).toBeNull();
     expect(screen.getByText("Congratulations! You are now Andrew Hachten.")).toBeTruthy();
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "OK" })));
-    expect(document.querySelector("[data-retro-page-content]")?.hasAttribute("inert")).toBe(true);
+    expect(document.querySelector("main[data-dialog-background]")?.hasAttribute("inert")).toBe(true);
     expect(document.querySelector("header")?.hasAttribute("inert")).toBe(true);
     expect(document.querySelector("a")?.hasAttribute("inert")).toBe(true);
   });
@@ -43,7 +43,7 @@ describe("IdentityDialog", () => {
 
     expect(screen.queryByRole("alertdialog")).toBeNull();
     await waitFor(() => expect(document.activeElement).toBe(trigger));
-    expect(document.querySelector("[data-retro-page-content]")?.hasAttribute("inert")).toBe(false);
+    expect(document.querySelector("main[data-dialog-background]")?.hasAttribute("inert")).toBe(false);
   });
 
   it("closes with Escape", async () => {

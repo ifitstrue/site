@@ -5,6 +5,9 @@ import {
   Lilita_One,
 } from "next/font/google";
 import "./globals.css";
+import "./retro.css";
+import "./internal-pages.css";
+import "./home.css";
 
 const ibmPlexSerif = IBM_Plex_Serif({
   variable: "--font-ec-serif",

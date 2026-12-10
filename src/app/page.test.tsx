@@ -59,7 +59,7 @@ describe("personal homepage", () => {
     const about = screen.getByRole("link", { name: /Who’s making all this\? Meet Andrew/i });
     expect(about.getAttribute("href")).toBe("/about");
     expect(container.querySelector("footer")).toBeNull();
-    expect(container.querySelector(".retro-home-welcome-frame")?.classList.contains("retro-inset-frame")).toBe(true);
+    expect(container.querySelector(".retro-home-welcome")?.parentElement?.classList.contains("retro-inset-frame")).toBe(true);
   });
 
   it("renders exactly the three external destinations without explanatory copy", () => {

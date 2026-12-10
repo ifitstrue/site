@@ -1,0 +1,293 @@
+.retro-destination-card { min-width: 0; }
+
+.retro-destination-preview {
+  position: relative;
+  display: flex;
+  height: 11.5625rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.125rem;
+  border: 3px solid;
+  border-color: #727272 #eee #eee #727272;
+  box-shadow: inset 2px 2px var(--retro-inset-shadow);
+  text-align: center;
+}
+
+.retro-destination-preview--projects { background: #f4efdf; }
+
+.ift-wordmark {
+  display: block;
+  padding: 5px 8px 10px 0;
+  color: #a52535;
+  font-family: var(--font-ift-wordmark), sans-serif;
+  font-size: 57px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -1.4px;
+  line-height: 0.83;
+  text-align: left;
+  text-decoration: none;
+  text-shadow: 2px 2px #e9ba3c;
+}
+
+.retro-destination-preview--recipes { background: #e8dfce; }
+
+.ec-wordmark:link,
+.ec-wordmark:visited {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 3.35em;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 6px 4px;
+  color: #783b36;
+  font-size: 42px;
+  text-decoration: none;
+}
+
+.ec-wordmark__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 0.19em 0.15em 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  font: 500 1.08em/0.95 var(--font-ec-serif), serif;
+  letter-spacing: -0.02em;
+}
+
+.ec-wordmark__descriptor {
+  align-self: flex-end;
+  margin-top: 0.65em;
+  padding-right: 0.4em;
+  font: 600 0.25em/1.3 var(--font-ec-sans), sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.retro-destination-preview--candles { background: #f3efe5; }
+
+.sleeping-stone-wordmark {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.retro-destination-preview--candles img {
+  width: auto;
+  height: auto;
+  max-width: 88%;
+  max-height: 9.0625rem;
+  transform: scale(2);
+}
+
+.retro-destination-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.125rem 0 0.5rem;
+  flex-wrap: wrap;
+}
+
+.retro-destination-heading h2 {
+  margin: 0;
+  font: bold 1.4375rem/1.2 var(--retro-font-mono);
+}
+
+.retro-destination-heading .retro-button {
+  min-height: 2.5rem;
+  flex: 0 0 auto;
+  padding: 0.4375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 500px) {
+  .ift-wordmark { font-size: 44px; }
+}
+
+@media (max-width: 767px) {
+  .ec-wordmark:link,
+  .ec-wordmark:visited { font-size: 30px; }
+
+  .ec-wordmark__descriptor { font-size: 10px; }
+}
+
+.retro-destination-card > p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.retro-introduction-text {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.retro-introduction-text h1 {
+  margin: 0 0 1.125rem;
+  font: bold clamp(1.6875rem, 3vw, 2.375rem) / 1.2 var(--retro-font-mono);
+  letter-spacing: -0.025rem;
+}
+
+.retro-introduction-text > p {
+  max-width: 43.125rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.retro-draggable-token {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.28em;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.retro-draggable-token--attached { margin-right: 0; }
+
+.retro-draggable-token[data-dragging="true"] {
+  z-index: 5;
+  cursor: grabbing;
+}
+
+.retro-introduction-text h1 .retro-draggable-token { margin-right: 0.45em; }
+.retro-introduction-text h1 .retro-draggable-token--attached { margin-right: 0; }
+
+.retro-home-content {
+  width: min(70rem, calc(100% - 3rem));
+  margin: 2.25rem auto 3.25rem;
+}
+
+.retro-home-welcome {
+  display: grid;
+  min-height: 14.75rem;
+  grid-template-columns: minmax(0, 1fr) 18.125rem;
+  align-items: center;
+  gap: 1.875rem;
+  padding: 1.375rem 2.125rem;
+  background: var(--retro-cream);
+}
+
+.retro-about-burst {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 10.75rem;
+  place-items: center;
+  color: var(--retro-red);
+  text-align: center;
+  text-decoration: none;
+  transform: rotate(-6deg);
+}
+
+.retro-about-burst::before {
+  position: absolute;
+  inset: 0;
+  background: var(--retro-yellow);
+  clip-path: polygon(50% 0,60% 17%,78% 6%,79% 26%,99% 23%,87% 42%,100% 55%,82% 62%,90% 84%,67% 80%,59% 100%,44% 84%,25% 98%,23% 78%,3% 81%,13% 60%,0 48%,19% 36%,13% 15%,36% 22%);
+  content: "";
+}
+
+.retro-about-burst > span {
+  position: relative;
+  max-width: 11.875rem;
+  font: bold 1.4375rem/1.15 var(--retro-font-ui);
+}
+
+.retro-about-burst small {
+  display: block;
+  margin-top: 0.8125rem;
+  font: bold 0.875rem/1.4 var(--retro-font-mono);
+}
+
+.retro-destinations { margin-top: 2rem; }
+
+.retro-destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.875rem;
+}
+
+@media (max-width: 767px) {
+  .retro-home-content {
+    width: calc(100% - 2rem);
+    margin-top: 1.5625rem;
+  }
+
+  .retro-home-welcome {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  .retro-introduction-text > p { font-size: 1.125rem; }
+
+  .retro-about-burst {
+    width: 13.75rem;
+    min-height: 10.25rem;
+    justify-self: center;
+  }
+
+  .retro-destinations-grid { grid-template-columns: 1fr; }
+
+  .retro-destination-card {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .retro-destination-preview { height: 13.125rem; }
+}
+
+@media (max-width: 420px) {
+  .retro-destination-heading h2 { font-size: 1.25rem; }
+
+  .retro-destination-heading .retro-button {
+    padding-inline: 0.5625rem;
+    font-size: 0.75rem;
+  }
+}
+
+.retro-identity-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(0 0 0 / 28%);
+}
+
+.retro-identity-dialog {
+  width: min(25rem, 100%);
+  padding: 0.25rem;
+  border: 2px solid;
+  border-color: var(--retro-bevel-light) var(--retro-control-shadow) var(--retro-control-shadow) var(--retro-bevel-light);
+  background: var(--retro-face);
+  box-shadow: 5px 5px var(--retro-ink);
+}
+
+.retro-identity-body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.375rem 1.125rem;
+}
+
+.retro-identity-body p {
+  margin: 0 0 1.5rem;
+  font: bold 1.125rem/1.45 var(--retro-font-mono);
+  text-align: center;
+}
+
+.retro-identity-body .retro-button {
+  min-width: 5.75rem;
+  margin-left: auto;
+}

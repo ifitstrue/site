@@ -1,0 +1,133 @@
+.retro-internal-main {
+  width: min(100% - 2rem, 58rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) 0;
+}
+
+.retro-about-document {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.retro-about-essay {
+  padding: clamp(1.5rem, 5vw, 4rem);
+  color: var(--retro-copy);
+  font: 1.125rem/1.75 var(--retro-font-copy);
+}
+
+.retro-about-essay p {
+  margin: 0 0 1.25rem;
+}
+
+.retro-internal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 auto 1rem;
+}
+
+.retro-internal-actions__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.retro-internal-actions--narrow {
+  max-width: 48rem;
+}
+
+.retro-internal-actions--wide {
+  max-width: 52rem;
+}
+
+.retro-resume-document {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.retro-resume-content {
+  padding: clamp(1.5rem, 5vw, 4rem);
+  color: var(--retro-copy);
+  font: 1rem/1.6 var(--retro-font-copy);
+}
+
+.retro-resume-name {
+  margin: 0;
+  font: bold clamp(2.25rem, 7vw, 4rem)/1 "Arial Black", var(--retro-font-ui);
+  letter-spacing: -0.045em;
+}
+
+.retro-resume-name + .retro-resume-paragraph {
+  margin-top: 0.75rem;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+.retro-resume-section-heading {
+  margin: 2.75rem 0 1.25rem;
+  padding: 0.4rem 0;
+  border-top: 3px double var(--retro-copy);
+  border-bottom: 1px solid var(--retro-copy);
+  font: bold 1rem/1.2 var(--retro-font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.retro-resume-entry-heading {
+  margin: 1.75rem 0 0.2rem;
+  font: bold 1.05rem/1.35 var(--retro-font-ui);
+}
+
+.retro-resume-paragraph {
+  margin: 0.45rem 0 0.9rem;
+}
+
+.retro-resume-entry-heading + .retro-resume-paragraph {
+  margin-top: 0;
+  color: var(--retro-muted-copy);
+  font: bold 0.8125rem/1.4 var(--retro-font-mono);
+  letter-spacing: 0.04em;
+}
+
+.retro-resume-list {
+  margin: 0.75rem 0 1.5rem;
+  padding-left: 1.25rem;
+  list-style: square;
+}
+
+.retro-resume-list li {
+  margin-top: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.retro-resume-link {
+  color: #14146f;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+.retro-resume-link:hover {
+  color: var(--retro-red);
+}
+
+.retro-resume-label {
+  font-family: var(--retro-font-ui);
+}
+
+@media (max-width: 520px) {
+  .retro-internal-actions,
+  .retro-internal-actions__group {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .retro-internal-actions .retro-button {
+    width: 100%;
+  }
+
+  .retro-resume-content {
+    font-size: 0.975rem;
+  }
+}

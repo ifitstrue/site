@@ -103,10 +103,9 @@ export function HomeExperience() {
       <main
         id="main-content"
         className="retro-home-content"
-        data-retro-page-content
         data-dialog-background
       >
-        <RetroInsetFrame className="retro-home-welcome-frame">
+        <RetroInsetFrame>
           <section className="retro-home-welcome" aria-label="Introduction">
             <DraggableIntroduction
               transformed={transformed}

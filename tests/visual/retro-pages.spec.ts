@@ -23,6 +23,21 @@ for (const { name, path } of [
   });
 }
 
+test("homepage switches to the desktop grid at 768px", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "One browser project is sufficient for breakpoint coverage.");
+
+  await page.setViewportSize({ width: 767, height: 900 });
+  await page.goto("/");
+  const grid = page.locator(".retro-destinations-grid");
+  await expect(grid).toBeVisible();
+  expect(await grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ")))
+    .toHaveLength(1);
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  expect(await grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ")))
+    .toHaveLength(3);
+});
+
 test("identity Easter Egg dialog matches its approved layout", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "The Easter Egg is desktop-only by design.");
 

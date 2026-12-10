@@ -51,7 +51,7 @@ describe("automated accessibility checks", () => {
   it("finds no structural violations in the open identity dialog", async () => {
     const { container } = render(
       <>
-        <main data-retro-page-content><button type="button">Trigger</button></main>
+        <main data-dialog-background><button type="button">Trigger</button></main>
         <IdentityDialog open onClose={vi.fn()} />
       </>,
     );
