@@ -38,6 +38,42 @@ test("homepage switches to the desktop grid at 768px", async ({ page }, testInfo
     .toHaveLength(3);
 });
 
+test("If It's True wordmark keeps its approved browser typography", async ({ page }, testInfo) => {
+  await page.goto("/");
+  await settlePage(page);
+
+  const wordmark = page.getByRole("link", { name: "If It's True" });
+  await expect(wordmark).toHaveAttribute("href", "https://ifitstrue.dev");
+  expect(await wordmark.evaluate((element) => element.innerHTML)).toBe("if<br>it’s<br>true.");
+
+  const styles = await wordmark.evaluate((element) => {
+    const computed = getComputedStyle(element);
+    return {
+      fontFamily: computed.fontFamily,
+      fontWeight: computed.fontWeight,
+      fontStyle: computed.fontStyle,
+      fontSize: computed.fontSize,
+      lineHeight: computed.lineHeight,
+      letterSpacing: computed.letterSpacing,
+      color: computed.color,
+      textShadow: computed.textShadow,
+      display: computed.display,
+      textDecorationLine: computed.textDecorationLine,
+    };
+  });
+
+  expect(styles.fontFamily).toContain("Lilita One");
+  expect(styles.fontWeight).toBe("400");
+  expect(styles.fontStyle).toBe("normal");
+  expect(styles.fontSize).toBe(testInfo.project.name === "mobile" ? "44px" : "57px");
+  expect(Number.parseFloat(styles.lineHeight) / Number.parseFloat(styles.fontSize)).toBeCloseTo(0.83, 2);
+  expect(styles.letterSpacing).toBe("-1.4px");
+  expect(styles.color).toBe("rgb(165, 37, 53)");
+  expect(styles.textShadow).toBe("rgb(233, 186, 60) 2px 2px 0px");
+  expect(styles.display).toBe("block");
+  expect(styles.textDecorationLine).toBe("none");
+});
+
 test("identity Easter Egg dialog matches its approved layout", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "The Easter Egg is desktop-only by design.");
 
