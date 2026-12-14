@@ -32,7 +32,6 @@
   ],
   "exclude": [
     "node_modules",
-    "tic-tac-toe",
     ".superpowers",
     ".worktrees",
     "docs/handoff"

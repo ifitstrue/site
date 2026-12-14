@@ -1,4 +1,21 @@
+import axe from "axe-core";
 import { expect, test, type Page } from "@playwright/test";
+
+test("migrated sections redirect to the right homepage", async ({ request }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile");
+  for (const [path, url] of [
+    ["/projects", "https://ifitstrue.dev/"],
+    ["/tools", "https://ifitstrue.dev/"],
+    ["/tools/wordle", "https://ifitstrue.dev/"],
+    ["/recipes", "https://edgecase.recipes/"],
+    ["/recipes/cookies", "https://edgecase.recipes/"],
+    ["/candles", "https://www.sleepingstonecandles.com/"],
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(308);
+    expect(response.headers().location, path).toBe(url);
+  }
+});
 
 async function settlePage(page: Page) {
   await page.evaluate(() => document.fonts.ready);
@@ -36,6 +53,8 @@ test("homepage switches to the desktop grid at 768px", async ({ page }, testInfo
   await page.setViewportSize({ width: 768, height: 900 });
   expect(await grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ")))
     .toHaveLength(3);
+  await settlePage(page);
+  await triggerIdentity(page);
 });
 
 test("If It's True wordmark keeps its approved browser typography", async ({ page }, testInfo) => {
@@ -80,6 +99,11 @@ test("identity Easter Egg dialog matches its approved layout", async ({ page }, 
   await page.goto("/");
   await settlePage(page);
 
+  await triggerIdentity(page);
+  await expect(page).toHaveScreenshot("identity-dialog.png", { fullPage: true });
+});
+
+async function triggerIdentity(page: Page) {
   for (const [word, destination] of [
     ["engineer", "projects"],
     ["baker", "recipes"],
@@ -98,5 +122,60 @@ test("identity Easter Egg dialog matches its approved layout", async ({ page }, 
   await expect(page.getByRole("alertdialog", { name: "Identity Update" })).toBeVisible({
     timeout: 3_000,
   });
-  await expect(page).toHaveScreenshot("identity-dialog.png", { fullPage: true });
+}
+
+test("homepage accessible names match the visible labels", async ({ page }) => {
+  await page.goto("/");
+  await settlePage(page);
+  await page.addScriptTag({ content: axe.source });
+  const violations = await page.evaluate(async () => {
+    const { axe: browserAxe } = window as Window & { axe?: typeof axe };
+    if (!browserAxe) throw new Error("axe-core failed to load");
+    const result = await browserAxe.run(document.querySelector("main")!, {
+      runOnly: ["label-content-name-mismatch"],
+    });
+    return result.violations.flatMap(({ nodes }) => nodes.map(({ target }) => target));
+  });
+  expect(violations).toEqual([]);
+});
+
+test("keyboard selection follows Page Down", async ({ page }) => {
+  await page.goto("/");
+  await settlePage(page);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const first = page.getByTestId("token-heading-0");
+  await expect(first).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("PageDown");
+  await expect(first).toHaveCSS("outline-style", "none");
+  await expect(page.getByTestId("token-heading-1")).toHaveCSS("outline-style", "solid");
+});
+
+test("swiping scrolls and holding first drags a word", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/");
+  await settlePage(page);
+  const word = page.getByTestId("identity-word-candlemaker");
+  const session = await page.context().newCDPSession(page);
+  async function swipe(hold: boolean) {
+    const box = await word.boundingBox();
+    if (!box) throw new Error("Missing word");
+    const point = { x: box.x + 10, y: box.y + 10 };
+    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+    if (hold) await expect(word).toHaveAttribute("data-dragging", "true");
+    for (const distance of [10, 30, 60, 90]) {
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchMove", touchPoints: [{ ...point, y: point.y - distance }],
+      });
+    }
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  }
+  await swipe(false);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await expect(word).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+  await page.goto("/?hold");
+  await settlePage(page);
+  await swipe(true);
+  await expect(word).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -90)");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });

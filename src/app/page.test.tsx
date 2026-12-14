@@ -68,7 +68,7 @@ describe("personal homepage", () => {
     expect(screen.getByRole("heading", { name: "If It’s True" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Edge Case Recipes" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Sleeping Stone" })).toBeTruthy();
-    expect(screen.getAllByRole("link", { name: "Visit ↗" })).toHaveLength(3);
+    expect(screen.getAllByRole("link", { name: /^Visit / })).toHaveLength(3);
     expect(screen.queryByText("Elsewhere on the internet")).toBeNull();
     expect(screen.queryByText("The other places where I make things.")).toBeNull();
   });

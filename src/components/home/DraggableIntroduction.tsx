@@ -7,7 +7,7 @@ import {
   type MovementKey,
   type Position,
 } from "@/lib/draggableText";
-import { useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { DestinationKey } from "./homeContent";
 import {
   INITIAL_COPY,
@@ -28,6 +28,7 @@ type DraggableIntroductionProps = {
   onInteractionCancel?: () => void;
 };
 
+const HOLD_MS = 300;
 const ZERO_POSITION: Position = { x: 0, y: 0 };
 const MOVEMENT_KEYS = new Set<MovementKey>([
   "ArrowLeft",
@@ -60,7 +61,34 @@ export function DraggableIntroduction({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const groupRef = useRef<HTMLDivElement>(null);
   const pointerOffset = useRef({ x: 0, y: 0 });
+  const pendingHold = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchDragging = useRef(false);
+
+  function endDrag() {
+    if (pendingHold.current !== null) clearTimeout(pendingHold.current);
+    pendingHold.current = null;
+    touchDragging.current = false;
+    setDraggingId(null);
+  }
+
+  useEffect(() => {
+    const group = groupRef.current!;
+    // React's passive touch handlers can't stop scrolling after a long press.
+    function onTouchMove(event: TouchEvent) {
+      if (event.touches.length !== 1) {
+        endDrag();
+      } else if (touchDragging.current && event.cancelable) {
+        event.preventDefault();
+      }
+    }
+    group.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => {
+      group.removeEventListener("touchmove", onTouchMove);
+      if (pendingHold.current !== null) clearTimeout(pendingHold.current);
+    };
+  }, []);
 
   const setTokenPosition = (token: DraggableToken, position: Position) => {
     onPositionsChange((current) => ({ ...current, [token.id]: position }));
@@ -107,30 +135,49 @@ export function DraggableIntroduction({
         data-testid={isTarget ? `identity-word-${identityWord}` : `token-${token.id}`}
         data-token-id={token.id}
         data-identity-word={targetKey}
+        data-selected={allTokens[selectedIndex].id === token.id}
         data-dragging={draggingId === token.id}
         className={`retro-draggable-token retro-draggable-token--${token.kind}${
           nextIsPunctuation ? " retro-draggable-token--attached" : ""
         }`}
         style={{ transform: `translate3d(${position.x}px, ${position.y}px, 0)` }}
         onPointerDown={(event) => {
+          if (event.isPrimary === false && event.pointerType === "touch") {
+            endDrag();
+            return;
+          }
           event.currentTarget.setPointerCapture?.(event.pointerId);
           setSelectedIndex(allTokens.findIndex(({ id }) => id === token.id));
-          setDraggingId(token.id);
+          if (event.pointerType === "touch") {
+            pendingHold.current = setTimeout(() => {
+              pendingHold.current = null;
+              touchDragging.current = true;
+              setDraggingId(token.id);
+            }, HOLD_MS);
+          } else {
+            setDraggingId(token.id);
+          }
           pointerOffset.current = {
             x: event.clientX - position.x,
             y: event.clientY - position.y,
           };
         }}
         onPointerMove={(event) => {
+          if (pendingHold.current !== null) {
+            const dx = event.clientX - pointerOffset.current.x - position.x;
+            const dy = event.clientY - pointerOffset.current.y - position.y;
+            if (Math.hypot(dx, dy) > 8) endDrag();
+            return;
+          }
           if (draggingId !== token.id) return;
           setTokenPosition(token, {
             x: event.clientX - pointerOffset.current.x,
             y: event.clientY - pointerOffset.current.y,
           });
         }}
-        onPointerUp={() => setDraggingId(null)}
+        onPointerUp={endDrag}
         onPointerCancel={() => {
-          setDraggingId(null);
+          endDrag();
           onInteractionCancel?.();
         }}
       >
@@ -141,6 +188,7 @@ export function DraggableIntroduction({
 
   return (
     <div
+      ref={groupRef}
       className="retro-introduction-text"
       tabIndex={0}
       role="group"

@@ -33,9 +33,9 @@ export const DestinationCard = forwardRef<HTMLDivElement, DestinationCardProps>(
               aria-label="Edge Case Recipes"
             >
               <span className="ec-wordmark__words" aria-hidden="true">
-                <span>edge</span>
+                <span>edge</span>{" "}
                 <span>case</span>
-              </span>
+              </span>{" "}
               <span className="ec-wordmark__descriptor" aria-hidden="true">
                 recipes
               </span>
@@ -50,6 +50,7 @@ export const DestinationCard = forwardRef<HTMLDivElement, DestinationCardProps>(
               <Image
                 src="/brands/sleeping-stone-primary-logo.svg"
                 alt=""
+                loading="eager"
                 width={720}
                 height={720}
               />
@@ -58,7 +59,7 @@ export const DestinationCard = forwardRef<HTMLDivElement, DestinationCardProps>(
         </div>
         <div className="retro-destination-heading">
           <h2>{destination.title}</h2>
-          <RetroButtonLink href={destination.href}>
+          <RetroButtonLink href={destination.href} aria-label={`Visit ${destination.title}`}>
             Visit ↗
           </RetroButtonLink>
         </div>

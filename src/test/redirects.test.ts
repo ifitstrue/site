@@ -9,9 +9,7 @@ describe("permanent route redirects", () => {
       expect.arrayContaining([
         { source: "/projects", destination: "https://ifitstrue.dev", permanent: true },
         { source: "/candles", destination: "https://www.sleepingstonecandles.com/", permanent: true },
-        { source: "/recipes", destination: "https://edgecase.recipes", permanent: true },
         { source: "/recipes/:path*", destination: "https://edgecase.recipes", permanent: true },
-        { source: "/tools", destination: "https://ifitstrue.dev", permanent: true },
         { source: "/tools/:path*", destination: "https://ifitstrue.dev", permanent: true },
       ]),
     );

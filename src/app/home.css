@@ -109,7 +109,7 @@
   .ift-wordmark { font-size: 44px; }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .ec-wordmark:link,
   .ec-wordmark:visited { font-size: 30px; }
 
@@ -145,12 +145,17 @@
   display: inline-block;
   margin-right: 0.28em;
   cursor: grab;
-  touch-action: none;
+  -webkit-touch-callout: none;
   user-select: none;
   will-change: transform;
 }
 
 .retro-draggable-token--attached { margin-right: 0; }
+
+.retro-introduction-text:focus-visible [data-selected="true"] {
+  outline: 2px solid var(--retro-red);
+  outline-offset: 1px;
+}
 
 .retro-draggable-token[data-dragging="true"] {
   z-index: 5;
@@ -215,7 +220,7 @@
   gap: 1.875rem;
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .retro-home-content {
     width: calc(100% - 2rem);
     margin-top: 1.5625rem;

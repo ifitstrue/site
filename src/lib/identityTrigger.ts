@@ -24,5 +24,8 @@ export function allIdentityTargetsMatched(
   overlaps: readonly number[],
   threshold = 0.6,
 ): boolean {
-  return overlaps.length > 0 && overlaps.every((overlap) => overlap >= threshold);
+  for (const overlap of overlaps) {
+    if (!Number.isFinite(overlap) || overlap < threshold) return false;
+  }
+  return overlaps.length > 0;
 }

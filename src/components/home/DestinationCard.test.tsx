@@ -68,7 +68,7 @@ describe("DestinationCard", () => {
 
     expect(screen.getByRole("heading", { name: destination.title })).toBeTruthy();
     expect(screen.getByText(destination.description)).toBeTruthy();
-    const link = screen.getByRole("link", { name: "Visit ↗" });
+    const link = screen.getByRole("link", { name: `Visit ${destination.title}` });
     expect(link.getAttribute("href")).toBe(destination.href);
     expect(link.getAttribute("target")).toBeNull();
   });
@@ -110,7 +110,7 @@ describe("DestinationCard", () => {
     const wordmark = screen.getByRole("link", { name: "Edge Case Recipes" });
     expect(wordmark.getAttribute("href")).toBe(HOME_DESTINATIONS[1].href);
     expect(wordmark.classList.contains("ec-wordmark")).toBe(true);
-    expect(wordmark.querySelector(".ec-wordmark__words")?.textContent).toBe("edgecase");
+    expect(wordmark.querySelector(".ec-wordmark__words")?.textContent).toBe("edge case");
     expect(wordmark.querySelector(".ec-wordmark__descriptor")?.textContent?.trim()).toBe("recipes");
   });
 

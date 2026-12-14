@@ -40,5 +40,6 @@ describe("allIdentityTargetsMatched", () => {
 
   it("rejects an empty set of targets", () => {
     expect(allIdentityTargetsMatched([])).toBe(false);
+    expect(allIdentityTargetsMatched(new Array<number>(3))).toBe(false);
   });
 });
